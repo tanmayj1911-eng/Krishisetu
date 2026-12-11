@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b5d43" />
+    <title>KrishiSetu — From farm, fairly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="KrishiSetu home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>krishi<span>setu</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="portal-link active" data-portal="home" data-i18n="navHome">Home</button>
+          <button class="portal-link" data-portal="marketplace" data-i18n="navMarket">Marketplace</button>
+          <button class="portal-link" data-portal="intelligence" data-i18n="navPrices">Price &amp; forecast</button>
+          <button class="portal-link" data-portal="logistics" data-i18n="navLogistics">Logistics</button>
+          <button class="portal-link portal-link-role" data-portal="farmer" hidden>Farmer portal</button>
+          <button class="portal-link portal-link-role" data-portal="buyer" hidden>Buyer portal</button>
+        </nav>
+        <div class="header-actions">
+          <button class="language-control" id="languageButton" title="Change language"><span class="globe">◎</span><span id="languageLabel">EN</span></button>
+          <button class="language-control data-control" id="lowDataButton" aria-pressed="false" title="Use less mobile data"><span class="globe">◔</span><span id="lowDataLabel">Data</span></button>
+          <button class="location-control" title="Deliver to Pune"><span>⌖</span><span class="desktop-only">Pune</span></button>
+          <button class="cart-button" id="cartButton" aria-label="View shopping cart"><span>⌑</span><b id="cartCount">0</b></button>
+          <button class="profile-button" id="profileButton" title="Sign up or log in">＋</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="portal active" id="portal-home">
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span><span data-i18n="eyebrow">DIRECT FARM NETWORK</span></p>
+            <h1 data-i18n="heroTitle">Good food travels <em>fairly.</em></h1>
+            <p class="hero-lede" data-i18n="heroLede">Buy directly from verified farmers and FPOs. Better earnings at the farm; fresher food at your door.</p>
+            <div class="hero-buttons">
+              <button class="button button-primary" data-portal="marketplace" data-i18n="exploreProduce">Explore produce <span>→</span></button>
+              <button class="text-button" id="openListing" data-i18n="listHarvest">List your harvest <span>↗</span></button>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><b>SD</b><b>MR</b><b>VP</b><b>+</b></div>
+              <p><strong>12,400+</strong> <span data-i18n="farmersTogether">farmers growing with us</span></p>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Farm to home supply route illustration">
+            <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+            <div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="farm-card"><span class="field-lines"></span><span class="barn"><i></i></span><span class="tree tree-one"></span><span class="tree tree-two"></span></div>
+            <div class="route-line"><i class="route-dot farm-dot">●</i><i class="route-dot hub-dot">●</i><i class="route-dot home-dot">●</i></div>
+            <div class="route-label label-farm">Farm</div><div class="route-label label-hub">Hub</div><div class="route-label label-home">You</div>
+            <div class="produce-crate"><span>🥬</span><span>🍅</span><span>🌾</span></div>
+            <div class="hero-stat stat-one"><span class="stat-icon">⌁</span><p><b>18%</b><small data-i18n="lessFoodMiles">fewer food miles</small></p></div>
+            <div class="hero-stat stat-two"><span class="stat-icon">₹</span><p><b>+24%</b><small data-i18n="farmerEarns">farmer earns</small></p></div>
+          </div>
+        </section>
+
+        <section class="trust-strip">
+          <div><span class="trust-icon">✓</span><p><b data-i18n="trustVerified">Verified at source</b><small data-i18n="trustVerifiedDesc">Know who grows your food</small></p></div>
+          <div><span class="trust-icon">⌁</span><p><b data-i18n="trustPrices">Transparent prices</b><small data-i18n="trustPricesDesc">See exactly where your money goes</small></p></div>
+          <div><span class="trust-icon">♧</span><p><b data-i18n="trustDelivery">Smarter delivery</b><small data-i18n="trustDeliveryDesc">Grouped routes, lower emissions</small></p></div>
+        </section>
+
+        <section class="section portal-hub">
+          <div class="section-heading"><p class="eyebrow"><span></span>PORTALS</p><h2>Everything, in its <em>own place.</em></h2><p class="heading-note">Each portal is a focused workspace. Farmers and buyers see their own after signing in.</p></div>
+          <div class="portal-grid">
+            <button class="portal-card" data-portal="marketplace">
+              <span class="portal-icon">⌑</span>
+              <b>Marketplace</b>
+              <small>Browse verified farm listings, compare prices and order direct.</small>
+              <span class="portal-go">Open portal →</span>
+            </button>
+            <button class="portal-card" data-portal="intelligence">
+              <span class="portal-icon">⌁</span>
+              <b>Price &amp; demand forecast</b>
+              <small>Market signals, direct-vs-retail trends and a demand forecast for planning.</small>
+              <span class="portal-go">Open portal →</span>
+            </button>
+            <button class="portal-card" data-portal="logistics">
+              <span class="portal-icon">♧</span>
+              <b>Logistics</b>
+              <small>Cluster nearby orders, sequence stops and cut empty kilometres.</small>
+              <span class="portal-go">Open portal →</span>
+            </button>
+            <button class="portal-card" data-portal="farmer">
+              <span class="portal-icon">☘</span>
+              <b>Farmer / FPO portal</b>
+              <small>List your harvest, track inventory and read demand before you sow.</small>
+              <span class="portal-go">Open portal →</span>
+            </button>
+            <button class="portal-card" data-portal="buyer">
+              <span class="portal-icon">◉</span>
+              <b>Buyer portal</b>
+              <small>Your orders, spending and bulk-buying tools in one view.</small>
+              <span class="portal-go">Open portal →</span>
+            </button>
+            <button class="portal-card portal-card-assistant" id="portalAssistant">
+              <span class="portal-icon">✦</span>
+              <b>Ask the assistant</b>
+              <small>Questions about prices, selling, delivery or payments — answered instantly.</small>
+              <span class="portal-go">Start chat →</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="impact" id="impact">
+          <div class="impact-copy"><p class="eyebrow"><span></span><span data-i18n="sharedValue">SHARED VALUE</span></p><h2 data-i18n="fairerSystem">A fairer food system<br />starts with a <em>shorter chain.</em></h2><p data-i18n="impactText">KrishiSetu replaces opaque layers with clear prices, coordinated logistics, and decisions powered by agricultural market signals.</p></div>
+          <div class="impact-stats"><div><b>₹18.6L</b><span data-i18n="paidToFarmers">paid directly to farmers</span></div><div><b>31%</b><span data-i18n="consumerSavings">average consumer savings</span></div><div><b>14.2 t</b><span data-i18n="co2Avoided">CO₂ avoided by route clusters</span></div></div>
+        </section>
+        </div>
+
+        <div class="portal" id="portal-marketplace">
+        <section class="section marketplace" id="marketplace">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow"><span></span><span data-i18n="todaysHarvest">TODAY'S HARVEST</span></p><h2 data-i18n="pickedForYou">Picked for you, <em>not warehouses.</em></h2></div>
+            <button class="text-button all-produce" data-i18n="viewAll">View all produce <span>→</span></button>
+          </div>
+          <div class="market-toolbar">
+            <div class="category-pills" id="categoryPills">
+              <button class="active" data-category="All" data-i18n="all">All</button><button data-category="Vegetables" data-i18n="vegetables">Vegetables</button><button data-category="Fruits" data-i18n="fruits">Fruits</button><button data-category="Grains" data-i18n="grains">Grains</button><button data-category="Pulses" data-i18n="pulses">Pulses</button>
+            </div>
+            <label class="search-box"><span>⌕</span><input id="productSearch" type="search" data-i18n-placeholder="searchProduce" placeholder="Search produce, farmer…" /></label>
+          </div>
+          <div class="products-grid" id="productsGrid" aria-live="polite"><div class="loading-card">Loading today's harvest…</div></div>
+        </section>
+
+        </div>
+
+        <div class="portal" id="portal-intelligence">
+        <section class="section intelligence" id="intelligence">
+          <div class="section-heading"><p class="eyebrow"><span></span><span data-i18n="priceIntelligence">PRICE INTELLIGENCE</span></p><h2 data-i18n="knowBeforeYouBuy">Know the price <em>before</em> you buy.</h2><p class="heading-note" data-i18n="priceNote">Live market context and direct-price savings, made easy to understand.</p></div>
+          <div class="intelligence-layout">
+            <article class="price-card glass-card">
+              <div class="card-title-row"><div><p class="kicker" data-i18n="marketSignal">MARKET SIGNAL</p><h3 id="marketCropTitle">Tomato</h3></div><span class="data-badge" id="upagBadge">UPAg snapshot</span></div>
+              <div class="market-price"><span>₹</span><b id="marketPrice">32</b><small id="marketUnit">/ kg</small></div>
+              <div class="market-trend down" id="marketTrend">↘ 8.6% lower than last week</div>
+              <p class="market-insight" id="marketInsight">Recent arrivals are improving local availability.</p>
+              <a class="source-link" id="upagLink" href="https://upag.gov.in/" target="_blank" rel="noreferrer">View official UPAg source ↗</a>
+            </article>
+            <article class="trend-card">
+              <div class="trend-top"><div><p class="kicker" data-i18n="consumerPrice">CONSUMER PRICE TRACKER</p><h3 data-i18n="directVsRetail">Direct vs retail price</h3></div><select id="cropSelector" aria-label="Select crop price chart"></select></div>
+              <div class="chart-legend"><span><i class="legend-direct"></i><span data-i18n="directFarm">Direct farm price</span></span><span><i class="legend-retail"></i><span data-i18n="retailPrice">Typical retail price</span></span></div>
+              <div class="chart-wrap"><svg id="priceChart" viewBox="0 0 640 250" role="img" aria-label="Direct and retail price trend"></svg></div>
+              <div class="savings-bar"><span data-i18n="yourSaving">Your potential saving today</span><b id="savingsValue">33% less</b></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section forecast-section" id="forecast">
+          <div class="section-heading split-heading">
+            <div><p class="eyebrow"><span></span>DEMAND FORECAST</p><h2>Plan with the <em>curve ahead.</em></h2></div>
+            <p class="heading-note">A statistical projection from recorded price history — one input for planning, not a guarantee.</p>
+          </div>
+          <div class="forecast-layout">
+            <article class="forecast-card">
+              <div class="trend-top">
+                <div><p class="kicker">PROJECTED FARM-GATE PRICE</p><h3 id="forecastCrop">Tomato</h3></div>
+                <select id="forecastSelector" aria-label="Select crop to forecast"></select>
+              </div>
+              <div class="forecast-headline">
+                <div><small>NOW</small><b id="forecastNow">—</b></div>
+                <span class="forecast-arrow" id="forecastArrow">→</span>
+                <div><small>PROJECTED</small><b id="forecastNext">—</b></div>
+                <span class="forecast-delta" id="forecastDelta">—</span>
+              </div>
+              <div class="directional-grid" id="directionalGrid">
+                <div><small>EXPECTED TREND</small><b id="dirTrend">—</b></div>
+                <div><small>EXPECTED PRICE RANGE</small><b id="dirRange">—</b></div>
+                <div><small>DEMAND</small><b id="dirDemand">—</b></div>
+                <div><small>CONFIDENCE</small><b id="dirConfidence">—</b></div>
+              </div>
+              <p class="directional-note" id="dirNote">—</p>
+              <div class="chart-legend"><span><i class="legend-direct"></i>History</span><span><i class="legend-forecast"></i>Projection</span><span><i class="legend-band"></i>Confidence range</span></div>
+              <div class="chart-wrap"><svg id="forecastChart" viewBox="0 0 640 250" role="img" aria-label="Price history and forecast"></svg></div>
+              <p class="forecast-method" id="forecastMethod">—</p>
+            </article>
+            <aside class="demand-panel">
+              <p class="kicker">DEMAND SIGNAL</p>
+              <div class="demand-gauge"><div class="demand-fill" id="demandFill"></div></div>
+              <div class="demand-readout"><b id="demandLabel">—</b><span id="demandIndex">—</span></div>
+              <p class="demand-note" id="demandNote">—</p>
+              <p class="forecast-advice" id="forecastAdvice">—</p>
+              <div class="signal-divider"></div>
+              <p class="kicker">WHERE DEMAND IS STRONGEST</p>
+              <ol class="signal-list" id="signalList"></ol>
+              <p class="forecast-disclaimer" id="forecastDisclaimer">—</p>
+            </aside>
+          </div>
+          <div class="source-strip" id="sourceStrip">
+            <div class="source-strip-head">
+              <span class="data-badge" id="sourceBadge">Prototype data / historical market dataset</span>
+              <p id="sourceIntegration">Live government data integration planned through approved APIs.</p>
+            </div>
+            <ul class="source-list" id="sourceList"></ul>
+          </div>
+        </section>
+        </div>
+
+        <div class="portal" id="portal-logistics">
+        <section class="section logistics-section" id="logistics">
+          <div class="section-heading split-heading"><div><p class="eyebrow"><span></span><span data-i18n="smartLogistics">SMART LOGISTICS</span></p><h2 data-i18n="oneRouteMoreGood">One route. <em>More good.</em></h2></div><p class="heading-note logistics-note" data-i18n="logisticsNote">Our delivery engine groups nearby orders and plans the fastest road route for drivers.</p></div>
+          <div class="logistics-layout">
+            <div class="map-frame">
+              <div id="logisticsMap" aria-label="Delivery route map"></div>
+              <div class="map-overlay"><span class="live-pulse"></span><span data-i18n="routeLive">Route planning live</span></div>
+              <div class="map-fallback" id="mapFallback" hidden>
+                <p class="map-fallback-title">Schematic route view</p>
+                <p class="map-fallback-note" id="mapFallbackNote">Add a Google Maps API key to <code>.env</code> to load the interactive map. Route sequencing below still works.</p>
+                <svg id="schematicRoute" viewBox="0 0 420 260" role="img" aria-label="Schematic delivery route"></svg>
+              </div>
+            </div>
+            <aside class="route-panel">
+              <div class="route-panel-title"><p class="kicker" data-i18n="todaysCluster">TODAY'S CLUSTER</p><span class="cluster-chip">● <span data-i18n="optimised">Optimised</span></span></div>
+              <div class="route-stops" id="routeStops"><div class="route-stop"><i class="stop-origin"></i><div><b>Nashik Harvest Hub</b><small>Collection • 06:30</small></div></div><div class="route-stop"><i class="stop-mid"></i><div><b>Pune Fresh Centre</b><small>Sort &amp; consolidate • 09:45</small></div></div><div class="route-stop"><i class="stop-end"></i><div><b>Neighbourhood drops</b><small>Last mile • 11:10</small></div></div></div>
+              <div class="route-metrics"><div><small data-i18n="routeDistance">ROUTE DISTANCE</small><b id="routeDistance">—</b></div><div><small data-i18n="arrivalTime">ARRIVAL TIME</small><b id="routeTime">—</b></div><div><small data-i18n="co2Saved">CO₂ SAVED</small><b id="co2Saved">—</b></div></div>
+              <button class="button button-dark full-width" id="optimiseRoute"><span data-i18n="optimiseRoute">Optimise delivery route</span> <span>→</span></button>
+              <p class="route-helper" id="routeHelper" data-i18n="routeHelper">Groups 38 orders into one fresh delivery run.</p>
+              <p class="route-provider" id="routeProvider"></p>
+            </aside>
+          </div>
+        </section>
+        </div>
+
+        <div class="portal" id="portal-farmer">
+          <section class="section role-portal">
+            <div class="section-heading split-heading">
+              <div><p class="eyebrow"><span></span>FARMER / FPO PORTAL</p><h2 id="farmerGreeting">Your harvest, <em>your price.</em></h2></div>
+              <button class="button button-primary" id="farmerListButton">List your harvest <span>→</span></button>
+            </div>
+            <div class="portal-locked" id="farmerLocked">
+              <p class="locked-icon">☘</p>
+              <h3>Sign in as a farmer or FPO</h3>
+              <p>Create a farmer account to list produce, track inventory and read the demand forecast before you sow.</p>
+              <button class="button button-primary" data-open-auth="signup">Create farmer account <span>→</span></button>
+            </div>
+            <div class="portal-content" id="farmerContent" hidden>
+              <div class="dashboard-stats" id="farmerStats"></div>
+              <div class="offline-drafts hidden" id="offlineDraftsPanel">
+                <div class="offline-drafts-head">
+                  <div>
+                    <p class="kicker">OFFLINE DRAFTS</p>
+                    <p class="offline-drafts-note" id="offlineDraftsNote">Saved on this device. They publish automatically when you reconnect.</p>
+                  </div>
+                  <button class="button button-dark" id="syncDraftsButton" type="button">Publish drafts now <span>→</span></button>
+                </div>
+                <div class="portal-list" id="offlineDraftsList"></div>
+              </div>
+              <div class="portal-columns">
+                <div>
+                  <p class="kicker">YOUR LISTINGS</p>
+                  <div id="farmerListings" class="portal-list"></div>
+                  <p class="kicker spaced">SALES &amp; SETTLEMENT</p>
+                  <div id="farmerSales" class="portal-list"></div>
+                  <p class="kicker spaced">OPEN QUALITY DISPUTES</p>
+                  <div id="farmerDisputes" class="portal-list"></div>
+                  <div id="verificationQueueWrap" class="hidden">
+                    <p class="kicker spaced">LOTS AWAITING FPO VERIFICATION</p>
+                    <div id="verificationQueue" class="portal-list"></div>
+                  </div>
+                </div>
+                <aside class="portal-side">
+                  <p class="kicker">PLAN YOUR NEXT SOWING</p>
+                  <ol class="signal-list" id="farmerSignals"></ol>
+                  <button class="button button-dark full-width" data-portal="intelligence">See full forecast <span>→</span></button>
+                  <div class="signal-divider"></div>
+                  <p class="kicker">YOUR TRUST RATING</p>
+                  <div id="farmerRating" class="trust-block"></div>
+                  <p class="settlement-rule" id="farmerSettlementRule">Settlement runs T+1: once a buyer confirms delivery and quality, your payout is scheduled for the next business day.</p>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="portal" id="portal-buyer">
+          <section class="section role-portal">
+            <div class="section-heading split-heading">
+              <div><p class="eyebrow"><span></span>BUYER PORTAL</p><h2 id="buyerGreeting">Fresh food, <em>fair price.</em></h2></div>
+              <button class="button button-primary" data-portal="marketplace">Browse marketplace <span>→</span></button>
+            </div>
+            <div class="portal-locked" id="buyerLocked">
+              <p class="locked-icon">◉</p>
+              <h3>Sign in as a buyer</h3>
+              <p>Create a buyer account to track orders, review spending and place bulk orders with FPOs.</p>
+              <button class="button button-primary" data-open-auth="signup">Create buyer account <span>→</span></button>
+            </div>
+            <div class="portal-content" id="buyerContent" hidden>
+              <div class="dashboard-stats" id="buyerStats"></div>
+              <div class="portal-columns">
+                <div>
+                  <p class="kicker">YOUR ORDERS</p>
+                  <div id="buyerOrders" class="portal-list"></div>
+                </div>
+                <aside class="portal-side">
+                  <p class="kicker">BEST VALUE TODAY</p>
+                  <div id="buyerDeals" class="portal-list compact"></div>
+                  <button class="button button-dark full-width" data-portal="marketplace">Open marketplace <span>→</span></button>
+                  <div class="signal-divider"></div>
+                  <p class="kicker">YOUR TRUST RATING</p>
+                  <div id="buyerRating" class="trust-block"></div>
+                  <p class="settlement-rule">Open an order to confirm delivery, raise a quality dispute, or rate the seller.</p>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer><a class="brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>krishi<span>setu</span></span></a><p data-i18n="footerText">Built for a more connected Indian food economy.</p><span>SIH 2026 • UPAg-ready • Google Maps routing</span></footer>
+    </div>
+
+    <dialog class="modal" id="listingModal">
+      <form method="dialog" class="modal-content listing-modal" id="listingForm">
+        <button class="modal-close" value="cancel" aria-label="Close">×</button>
+        <p class="eyebrow"><span></span>FARMER LISTING</p><h2>Share today’s harvest.</h2><p class="modal-lede">Put your crop directly in front of households and bulk buyers.</p>
+        <div class="form-grid">
+          <label>Farmer / FPO name<input name="farmer_name" required placeholder="e.g. Asha Farmer Producer Co." /></label>
+          <label>Farm location<input name="farm_location" required placeholder="Village, District, State" /></label>
+          <label>Crop name<input name="title" required placeholder="e.g. Red Onion" /></label>
+          <label>Category<select name="category"><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Pulses</option></select></label>
+          <label>Price (₹)<input name="price" type="number" min="1" required placeholder="32" /></label>
+          <label>Typical retail price (₹)<input name="market_price" type="number" min="1" required placeholder="45" /></label>
+          <label>Available quantity<input name="quantity" type="number" min="1" required placeholder="100" /></label>
+          <label>Unit<select name="unit"><option>kg</option><option>dozen</option><option>crate</option><option>quintal</option></select></label>
+          <label>Harvest date<input name="harvest_date" type="date" required /></label>
+          <label class="photo-upload">Crop photo<input name="crop_photo" id="cropPhoto" type="file" accept="image/*" /><span id="photoHint">Upload a clear crop photo <b>＋</b></span></label>
+          <label class="wide">About this lot<textarea name="description" required placeholder="Tell buyers about freshness, grade, or growing practice…"></textarea></label>
+          <label class="check-label wide"><input type="checkbox" name="is_organic" /> <span>This lot follows organic growing practices</span></label>
+        </div>
+
+        <div class="listing-block">
+          <div class="listing-block-head">
+            <h3>Quality and grade</h3>
+            <p>Answer what you can see. We suggest a grade from your answers, and you can change it.</p>
+          </div>
+          <div class="form-grid" id="qualityParameters"></div>
+          <div class="form-grid">
+            <label>Grade for this lot<select name="grade" id="gradeSelect"><option value="">Not graded</option><option value="A">Grade A — Premium quality</option><option value="B">Grade B — Standard quality</option><option value="C">Grade C — Lower / processing quality</option></select></label>
+            <label>Quality notes <small>(optional)</small><input name="quality_notes" placeholder="e.g. picked this morning, hand sorted" /></label>
+          </div>
+          <p class="listing-hint" id="gradeHint">Your grade is shown to buyers as <b>farmer declared</b>. An FPO account can inspect the lot separately and record an FPO-verified grade. Neither is a government or laboratory certification.</p>
+        </div>
+
+        <div class="listing-block">
+          <div class="listing-block-head">
+            <h3>Post-harvest checklist</h3>
+            <p id="checklistIntro">Five steps before dispatch. Tick what you have done.</p>
+          </div>
+          <div class="checklist" id="postHarvestChecklist"></div>
+        </div>
+
+        <p class="form-message" id="listingMessage" aria-live="polite"></p>
+        <p class="offline-hint hidden" id="listingOfflineHint">You are offline. Publishing will save this as an offline draft and send it automatically when you reconnect.</p>
+        <button class="button button-primary full-width" type="submit">Publish crop listing <span>→</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="productModal">
+      <div class="modal-content product-modal">
+        <button class="modal-close" id="productClose" type="button" aria-label="Close">×</button>
+        <div id="productDetail"><p class="empty-cart">Loading listing…</p></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="orderModal">
+      <div class="modal-content order-modal">
+        <button class="modal-close" id="orderClose" type="button" aria-label="Close">×</button>
+        <div id="orderDetail"><p class="empty-cart">Loading order…</p></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="cartModal">
+      <form method="dialog" class="modal-content cart-modal" id="checkoutForm">
+        <button class="modal-close" value="cancel" aria-label="Close">×</button>
+        <p class="eyebrow"><span></span>YOUR BASKET</p><h2>Fresh is on its way.</h2>
+        <div id="cartItems" class="cart-items"><p class="empty-cart">Your basket is waiting for good food.</p></div>
+        <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+        <div class="checkout-fields"><label>Your name<input required name="customer_name" placeholder="Name" /></label><label>Phone<input required name="customer_phone" placeholder="10-digit mobile" /></label><label class="wide">Delivery address<textarea required name="address" placeholder="House, street, locality, city"></textarea></label></div>
+        <fieldset class="payment-options"><legend>Choose payment mode</legend><label><input name="payment_method" type="radio" value="UPI" checked /> <span>UPI</span><small>GPay, PhonePe, BHIM</small></label><label><input name="payment_method" type="radio" value="Card" /> <span>Card</span><small>Debit / credit card</small></label><label><input name="payment_method" type="radio" value="COD" /> <span>Cash on delivery</span><small>Pay after delivery</small></label></fieldset>
+        <p class="form-message" id="checkoutMessage" aria-live="polite"></p><button class="button button-primary full-width" type="submit">Continue to secure payment <span>→</span></button><p class="secure-note">◉ Your payment is handled through a gateway adapter. No card information is stored here.</p>
+      </form>
+    </dialog>
+    <dialog class="modal" id="authModal">
+      <div class="modal-content auth-modal">
+        <button class="modal-close" id="authClose" type="button" aria-label="Close">×</button>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-tab="signup">Sign up</button>
+          <button type="button" class="auth-tab" data-tab="login">Log in</button>
+        </div>
+
+        <form id="signupForm" class="auth-form">
+          <p class="eyebrow"><span></span>CREATE ACCOUNT</p><h2>Join KrishiSetu.</h2>
+          <div class="form-grid">
+            <label class="wide">Full name<input name="name" required placeholder="Your name" /></label>
+            <label class="wide">Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+            <label class="wide">Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters" /></label>
+            <label class="wide">Phone <small>(optional, needed for phone OTP login)</small><input name="phone" placeholder="98xxxxxxxx" /></label>
+            <fieldset class="role-select wide">
+              <legend>I am signing up as a</legend>
+              <label><input type="radio" name="role" value="farmer" checked /> <span>Farmer / FPO</span><small>Sell your harvest</small></label>
+              <label><input type="radio" name="role" value="buyer" /> <span>Buyer / Consumer</span><small>Shop fresh produce</small></label>
+            </fieldset>
+            <label class="wide farmer-only-field">Farm location <small>(farmers only, optional)</small><input name="farm_location" placeholder="Village, District, State" /></label>
+            <label class="check-label wide farmer-only-field"><input type="checkbox" name="is_fpo" /> <span>I represent an FPO / producer collective <small>Lets you inspect and verify other members' lots</small></span></label>
+          </div>
+          <p class="form-message" id="signupMessage" aria-live="polite"></p>
+          <button class="button button-primary full-width" type="submit">Create account <span>→</span></button>
+        </form>
+
+        <form id="loginForm" class="auth-form hidden">
+          <p class="eyebrow"><span></span>WELCOME BACK</p><h2>Log in.</h2>
+          <div class="login-method-toggle">
+            <button type="button" class="login-method-pill active" data-method="password">Password</button>
+            <button type="button" class="login-method-pill" data-method="otp">OTP</button>
+          </div>
+          <div class="form-grid">
+            <label class="wide">Email<input name="email" type="email" required placeholder="you@example.com" /></label>
+            <label class="wide">Password<input name="password" type="password" required placeholder="Your password" /></label>
+          </div>
+          <p class="form-message" id="loginMessage" aria-live="polite"></p>
+          <button class="button button-primary full-width" type="submit">Log in <span>→</span></button>
+        </form>
+
+        <form id="otpForm" class="auth-form hidden">
+          <p class="eyebrow"><span></span>QUICK LOGIN</p><h2>Log in with OTP.</h2>
+          <div class="login-method-toggle">
+            <button type="button" class="login-method-pill" data-method="password">Password</button>
+            <button type="button" class="login-method-pill active" data-method="otp">OTP</button>
+          </div>
+          <div class="form-grid">
+            <fieldset class="role-select wide">
+              <legend>Send code via</legend>
+              <label><input type="radio" name="otp_channel" value="email" checked /> <span>Email</span></label>
+              <label><input type="radio" name="otp_channel" value="phone" /> <span>Phone</span></label>
+            </fieldset>
+            <label class="wide">Email or phone number<input id="otpIdentifier" name="identifier" required placeholder="you@example.com or 98xxxxxxxx" /></label>
+          </div>
+          <button class="button button-dark full-width" type="button" id="sendOtpButton">Send code <span>→</span></button>
+          <div class="form-grid otp-code-area hidden" id="otpCodeArea">
+            <label class="wide">Enter 6-digit code<input name="code" id="otpCodeInput" maxlength="6" inputmode="numeric" placeholder="••••••" /></label>
+          </div>
+          <p class="form-message" id="otpMessage" aria-live="polite"></p>
+          <button class="button button-primary full-width otp-code-area hidden" id="otpSubmitButton" type="submit">Verify & log in <span>→</span></button>
+        </form>
+      </div>
+    </dialog>
+
+
+    <dialog class="modal" id="dashboardModal">
+      <div class="modal-content dashboard-modal">
+        <button class="modal-close" id="dashboardClose" type="button" aria-label="Close">×</button>
+        <p class="eyebrow"><span></span>MY KRISHISETU</p>
+        <div class="dashboard-head">
+          <div>
+            <h2 id="dashboardTitle">Your dashboard.</h2>
+            <p class="modal-lede" id="dashboardSubtitle">Your marketplace activity in one place.</p>
+          </div>
+          <button class="button button-dark" id="dashboardLogout" type="button">Log out</button>
+        </div>
+        <div class="dashboard-stats" id="dashboardStats"></div>
+        <div id="dashboardBody" class="dashboard-body">
+          <p class="empty-cart">Loading your dashboard…</p>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-card">
+        <div class="welcome-mark"><span class="brand-mark"><i></i><i></i><i></i></span></div>
+        <p class="eyebrow center"><span></span><span id="welcomeKicker">WELCOME TO KRISHISETU</span></p>
+        <h2 id="welcomeTitle">Welcome.</h2>
+        <p class="welcome-lede" id="welcomeLede">Your account is ready.</p>
+        <div class="welcome-portals" id="welcomePortals"></div>
+        <button class="button button-primary full-width" id="welcomeEnter">Enter my portal <span>→</span></button>
+        <button class="text-button welcome-skip" id="welcomeSkip" type="button">Stay on the home page</button>
+      </div>
+    </div>
+
+    <button class="chat-fab" id="chatFab" aria-label="Open KrishiSetu assistant" title="Ask the KrishiSetu assistant">
+      <span class="chat-fab-icon">✦</span>
+    </button>
+
+    <section class="chat-panel" id="chatPanel" aria-label="KrishiSetu assistant" hidden>
+      <header class="chat-head">
+        <div>
+          <p class="chat-title">KrishiSetu assistant</p>
+          <p class="chat-status"><span class="live-pulse"></span><span id="chatStatus">Checking assistant…</span></p>
+        </div>
+        <div class="chat-head-actions">
+          <button class="chat-speak-toggle" id="chatSpeakToggle" type="button" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud">🔈</button>
+          <button class="chat-close" id="chatClose" type="button" aria-label="Close assistant">×</button>
+        </div>
+      </header>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <div class="chat-suggestions" id="chatSuggestions"></div>
+      <form class="chat-input-row" id="chatForm">
+        <button class="chat-mic" id="chatMic" type="button" aria-label="Speak your question" title="Tap to speak">🎤</button>
+        <input id="chatInput" autocomplete="off" placeholder="Ask about prices, selling, delivery…" aria-label="Message the assistant" />
+        <button class="chat-send" type="submit" aria-label="Send">→</button>
+      </form>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
